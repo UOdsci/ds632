@@ -287,7 +287,7 @@ brmslm <- brm(y ~ x, data=data.frame(x=x, y=y), family=gaussian())
 ------------
 
 ```{r pp_scatter, fig.width=2.5*fig.dim, fig.height=1.2*fig.dim}
-pp_check(brmslm, type='hist', bins=40)
+pp_check(brmslm, type='hist', bins=40, ndraws=11)
 ```
 
 ------------
@@ -300,6 +300,5 @@ brmsrr <- brm(y ~ x, data=data.frame(x=x, y=y), family=student())
 ------------
 
 ```{r pp_scatter2, fig.width=2.5*fig.dim, fig.height=1.2*fig.dim}
-pp_check(brmsrr, type='hist', bins=40)
+pp_check(brmsrr, type='hist', bins=40, ndraws=11)
 ```
-

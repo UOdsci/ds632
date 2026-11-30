@@ -150,7 +150,32 @@ Interpretation:
 
 ## Describe the data
 
+We have data from 228 lung cancer patients;
+survival/follow-up times ranged from 1 to 3 years.
+There are 138 males, 90 females (and that's the only reported sexes);
+ages are between about 40 and 40, with most between 50 and 75,
+and don't differ strongly between sexes.
+(TODO: describe other variables)
+
 ## Describe the covariates
+
+ECOG score is negatively correlated with Karnofsky score;
+physicial and patient-evaluated K-scores are postively corrlated;
+but none of these correlations is extremely strong.
+Weight loss and calaries are negatively correalted,
+but again not extremely strongly, and show evidence of some outliers.
 
 ## Results
 
+1. We fit a Cox prop. hazards model with additive effects of all covariates;
+    the only significant predictors of mortality were sex and ECOG score,
+    with higher survival for females and higher survival at lower ECOG scores.
+
+2. Comparison to the simpler model using only sex and ECOG using ANOVA
+    finds that additional variables are not adding significant additional predictive power
+    ($p=0.1182$).
+    
+3. Survival to 1 year drops by about (rough guess) 15% per ECOG level.
+    (say something about hazards?)
+
+4. Survival to 1 year for females is about 15% (roughly) higher than in males.
