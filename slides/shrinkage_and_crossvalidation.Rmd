@@ -424,9 +424,32 @@ $$\begin{aligned}
     \epsilon_i &\sim \Normal(0, \sigma^2) .
 \end{aligned}$$
 
+This is for the diabetes dataset:
+
 ```{r the_resids}
 data.frame(residuals=resid(lm(y ~ ., data=xy))) |>
     ggplot(aes(sample=residuals)) + geom_qq() + geom_qq_line() + labs(title="Normal QQ plot")
+```
+
+
+## Residuals from the brms models
+
+```{r diaresid}
+diabetes |> mutate(
+    OLS = resid(brms_ols)[,"Estimate"],
+    horseshoe = resid(brms_hs)[,"Estimate"],
+) |> pivot_longer(cols=c(OLS, horseshoe), names_to="method", values_to="residual") |>
+    ggplot(aes(x=residual)) + geom_histogram(bins=40) + facet_grid(~method) + labs(title="Residuals, diabetes data")
+```
+
+## Residuals from the brms models
+
+```{r diaresidqq}
+xy |> mutate(
+    OLS = resid(brms_ols)[,"Estimate"],
+    horseshoe = resid(brms_hs)[,"Estimate"],
+) |> pivot_longer(cols=c(OLS, horseshoe), names_to="method", values_to="residual") |> 
+    ggplot(aes(sample=residual)) + geom_qq() + geom_qq_line() + facet_grid(~method) + labs(title="Residuals, diabetes data") 
 ```
 
 ## Exercise
